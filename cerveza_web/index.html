@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Presentación del proceso de preparación de mosto para elaboración de cerveza, modelado en DWSIM.">
+  <title>Proceso de elaboración de cerveza | Simulación DWSIM</title>
+  <style>
+    :root{--bg:#f7f4ed;--ink:#25251f;--muted:#68685f;--gold:#c58b2a;--gold2:#f0d9a8;--card:#fffefa;--line:#e7dfcf}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+    header{background:linear-gradient(120deg,#25251f,#49402e);color:white;padding:68px 22px 76px}
+    .wrap{max-width:1050px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;color:#f0d9a8;font-weight:bold}
+    h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.08;margin:14px 0}.lead{font-size:1.12rem;color:#eee7d8;max-width:700px}
+    nav{background:#fffefa;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}nav .wrap{display:flex;gap:24px;overflow:auto;padding:13px 20px}nav a{color:var(--ink);text-decoration:none;font-weight:bold;font-size:.92rem;white-space:nowrap}nav a:hover{color:#9b6817}
+    main{padding:42px 22px 70px}.section{margin:0 auto 38px}.section h2{font-size:1.75rem;margin:0 0 12px}.section p{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 18px #32250c0a}.card h3{margin:0 0 8px}.tag{display:inline-block;background:#f6ebd5;color:#765016;border-radius:30px;padding:5px 11px;font-size:.8rem;font-weight:bold}
+    .diagram{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}.diagram img{display:block;width:100%;max-width:800px;height:auto;margin:auto}.caption{font-size:.9rem;color:var(--muted);margin:12px 0 0}
+    .metric{font-size:2rem;font-weight:800;color:#9b6817;line-height:1.2}.note{border-left:4px solid var(--gold);background:#fbf0dc;padding:15px 18px;border-radius:0 10px 10px 0;color:#51452f}
+    footer{background:#25251f;color:#ddd5c5;padding:28px 22px;text-align:center;font-size:.9rem}footer p{margin:4px}
+    @media(max-width:600px){header{padding:48px 20px 55px}main{padding:30px 16px 50px}.section h2{font-size:1.5rem}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Proyecto de ingeniería · Simulación de procesos</div>
+      <h1>Proceso de elaboración de cerveza</h1>
+      <p class="lead">Representación del acondicionamiento inicial de las materias primas y preparación del mosto, a partir de un modelo desarrollado en DWSIM.</p>
+    </div>
+  </header>
+  <nav><div class="wrap"><a href="#proyecto">Proyecto</a><a href="#diagrama">Diagrama</a><a href="#etapas">Etapas</a><a href="#energia">Energía</a><a href="#archivo">Archivo DWSIM</a></div></nav>
+  <main class="wrap">
+    <section class="section" id="proyecto">
+      <span class="tag">Descripción general</span>
+      <h2>Sobre el proyecto</h2>
+      <p>Esta página presenta el esquema de proceso incluido en el archivo de simulación <strong>Cerveza1.dwxmz</strong>. El diagrama muestra la alimentación de malta y agua de proceso, su mezcla para obtener mosto frío y el calentamiento previo a la entrada al macerador.</p>
+    </section>
+    <section class="section" id="diagrama">
+      <h2>Diagrama de proceso</h2>
+      <div class="diagram"><img src="assets/diagrama-proceso.png" alt="Diagrama DWSIM: Malta y Agua Proceso entran a MIX-1 Mosto Frío; después pasa por el calentador HT-1 hacia la entrada al macerador. La corriente de energía E1 indica 41.92 kW."><p class="caption">Diagrama original exportado de la simulación DWSIM proporcionada.</p></div>
+    </section>
+    <section class="section" id="etapas">
+      <h2>Etapas identificadas</h2>
+      <div class="grid">
+        <article class="card"><h3>1. Alimentación</h3><p>Se incorporan las dos corrientes de entrada identificadas en el esquema: <strong>Malta</strong> y <strong>Agua Proceso</strong>.</p></article>
+        <article class="card"><h3>2. Mezclado</h3><p>El equipo <strong>MIX-1</strong> combina las alimentaciones. La corriente de salida está identificada como <strong>Mosto Frío</strong>.</p></article>
+        <article class="card"><h3>3. Calentamiento</h3><p>La corriente pasa por el equipo <strong>HT-1</strong>, que recibe energía mediante la corriente <strong>E1</strong>.</p></article>
+        <article class="card"><h3>4. Salida al macerador</h3><p>Después del calentamiento, el flujo continúa hacia la corriente identificada como <strong>Entrada al Macerador</strong>.</p></article>
+      </div>
+    </section>
+    <section class="section" id="energia">
+      <h2>Requerimiento energético mostrado</h2>
+      <div class="card"><div class="metric">41.92 kW</div><strong>Corriente de energía E1</strong><p>Valor indicado directamente en el diagrama de la simulación. No se agregan temperaturas, caudales ni composiciones que no estén visibles en el esquema.</p></div>
+    </section>
+    <section class="section" id="archivo">
+      <h2>Archivo de simulación</h2>
+      <div class="note">El archivo original de DWSIM se incluye en el paquete del sitio para consulta y continuidad del trabajo. Para abrirlo y modificar la simulación se requiere DWSIM.</div>
+      <p><a href="Cerveza1.dwxmz" download>Descargar archivo Cerveza1.dwxmz</a></p>
+    </section>
+  </main>
+  <footer><p><strong>Proyecto de simulación de procesos · DWSIM</strong></p><p>Contenido elaborado a partir del archivo de simulación proporcionado.</p></footer>
+</body>
+</html>
